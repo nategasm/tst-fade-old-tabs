@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "tst-fade-old-tabs@nategasm": {
+      "updates": [
+        {
+          "version": "1.1.0",
+          "update_link": "https://github.com/nategasm/tst-fade-old-tabs/releases/download/v1.1.0/tst_fade_old_tabs-1.1.0.xpi"
+        }
+      ]
+    }
+  }
+}
