@@ -53,13 +53,27 @@ async function updateWindow(windowId) {
     const recentEnd = parseInt(configs.recentTabsAmount);
     const olderEnd = recentEnd + parseInt(configs.olderTabsAmount);
 
+    const now = Date.now();
+    const recentMs = parseFloat(configs.recentTabsHours) * 60 * 60 * 1000;
+    const olderMs = parseFloat(configs.olderTabsDays) * 24 * 60 * 60 * 1000;
+
+    const stateFor = configs.fadeMode === 'time'
+        // A tab with a "future" timestamp (clock changed) counts as recent.
+        ? tab => {
+            const age = now - (tab.lastAccessed || 0);
+            return (tab.active || age < recentMs) ? 'recent-tab'
+                 : age < olderMs ? 'older-tab'
+                 : 'oldest-tab';
+        }
+        : (tab, i) => i < recentEnd ? 'recent-tab'
+                    : i < olderEnd ? 'older-tab'
+                    : 'oldest-tab';
+
     const toRemove = new Map(kSTATES.map(s => [s, []]));
     const toAdd = new Map(kSTATES.map(s => [s, []]));
 
     tabs.forEach((tab, i) => {
-        const wanted = i < recentEnd ? 'recent-tab'
-                     : i < olderEnd ? 'older-tab'
-                     : 'oldest-tab';
+        const wanted = stateFor(tab, i);
         const current = knownStates.get(tab.id);
         if (current === wanted) return;
         // Unknown tab: clear every state in case TST has a stale one.
@@ -130,5 +144,11 @@ browser.tabs.onAttached.addListener((tabId, info) => {
     scheduleUpdate(info.newWindowId);
 });
 browser.tabs.onDetached.addListener((tabId, info) => scheduleUpdate(info.oldWindowId));
+
+// In time mode, tabs age without any tab event, so re-check periodically.
+// Only tabs that crossed a threshold get updated.
+setInterval(() => {
+    if (configs.fadeMode === 'time') refreshAllWindows();
+}, 5 * 60 * 1000);
 
 init();
