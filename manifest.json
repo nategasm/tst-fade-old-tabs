@@ -7,12 +7,15 @@
     "author": "emvaized",
     "browser_specific_settings": {
         "gecko": {
-            "id": "tst_fade_old_tabs@nategasm"
+            "id": "tst_fade_old_tabs@nategasm",
+			"update_url": "https://raw.githubusercontent.com/nategasm/tst-fade-old-tabs/main/updates.json",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
         }
     },
     "icons": {
-        "64": "./icon.png",
-        "128": "./icon.png"
+        "96": "icon.png"
     },
     "background": {
         "page": "background.html"
