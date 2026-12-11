@@ -3,6 +3,26 @@
         "message": "This TST addon fades away tabs that hasn't been visited for a while",
         "description": "This TST addon fades away tabs that hasn't been visited for a while"
     },
+    "fadeMode": {
+        "message": "Fade tabs based on",
+        "description": "Label for choosing between fading by tab count or by time"
+    },
+    "fadeModeCount": {
+        "message": "Number of more recently used tabs",
+        "description": "Fade mode option: by tab count"
+    },
+    "fadeModeTime": {
+        "message": "Time since last visit",
+        "description": "Fade mode option: by time"
+    },
+    "recentTabsHours": {
+        "message": "Recent: visited within (hours)",
+        "description": "Tabs used within this many hours count as recent"
+    },
+    "olderTabsDays": {
+        "message": "Older: visited within (days); anything longer is oldest",
+        "description": "Tabs used within this many days count as older; beyond that, oldest"
+    },
     "recentTabsAmount": {
         "message": "Recent tabs amount",
         "description": "Recent tabs amount"
