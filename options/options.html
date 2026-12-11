@@ -7,13 +7,24 @@
 </head>
 
 <body>
-    <div class='option'> <label><input type="number" min='1' max='50' step='1' id="recentTabsAmount"></label></div>
-    <div class='option'> <label><input type="number" min='0' max='1' step='0.05' id="recentTabsOpacity"></label></div>
+    <div class='option'>
+        <label><span data-i18n="fadeMode"></span><br/>
+            <select id="fadeMode">
+                <option value="count" data-i18n="fadeModeCount"></option>
+                <option value="time" data-i18n="fadeModeTime"></option>
+            </select>
+        </label>
+    </div>
     <hr />
-    <div class='option'> <label><input type="number" min='1' max='50' step='1' id="olderTabsAmount"></label></div>
-    <div class='option'> <label><input type="number" min='0' max='1' step='0.05' id="olderTabOpacity"></label></div>
+    <div class='option mode-count'> <label><span data-i18n="recentTabsAmount"></span><br/><input type="number" min='1' max='50' step='1' id="recentTabsAmount"></label></div>
+    <div class='option mode-time'> <label><span data-i18n="recentTabsHours"></span><br/><input type="number" min='1' max='720' step='1' id="recentTabsHours"></label></div>
+    <div class='option'> <label><span data-i18n="recentTabsOpacity"></span><br/><input type="number" min='0' max='1' step='0.05' id="recentTabsOpacity"></label></div>
     <hr />
-    <div class='option'> <label><input type="number" min='0' max='1' step='0.05' id="oldestTabOpacity"></label></div>
+    <div class='option mode-count'> <label><span data-i18n="olderTabsAmount"></span><br/><input type="number" min='1' max='50' step='1' id="olderTabsAmount"></label></div>
+    <div class='option mode-time'> <label><span data-i18n="olderTabsDays"></span><br/><input type="number" min='1' max='365' step='1' id="olderTabsDays"></label></div>
+    <div class='option'> <label><span data-i18n="olderTabOpacity"></span><br/><input type="number" min='0' max='1' step='0.05' id="olderTabOpacity"></label></div>
+    <hr />
+    <div class='option'> <label><span data-i18n="oldestTabOpacity"></span><br/><input type="number" min='0' max='1' step='0.05' id="oldestTabOpacity"></label></div>
 
     <script type="module" src="options.js"></script>
 </body>

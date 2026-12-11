@@ -1,33 +1,31 @@
 import { configs } from '../configs.js';
 
-browser.storage.local.get().then(function (settingsStored) {
-    Object.keys(settingsStored).forEach((key) => configs[key] = settingsStored[key]);
+// Translated labels (missing translations fall back to English).
+for (const el of document.querySelectorAll('[data-i18n]'))
+    el.textContent = browser.i18n.getMessage(el.dataset.i18n);
 
-    Object.keys(configs).forEach(function (key) {
-        let input = document.getElementById(key.toString());
+function showModeOptions() {
+    document.body.dataset.mode = configs.fadeMode;
+}
 
-        /// Set input value
-        if (input !== null && input !== undefined) {
-            input.setAttribute('value', configs[key]);
+function save() {
+    browser.storage.local.set(configs);
+    browser.runtime.sendMessage({ updateFadedTabsConfigs: configs });
+}
 
-            /// Set translated label for input
-            if (!input.parentNode.innerHTML.includes(chrome.i18n.getMessage(key))) {
-                input.parentNode.innerHTML = chrome.i18n.getMessage(key) + '<br/>' + input.parentNode.innerHTML;
-            }
+browser.storage.local.get().then(stored => {
+    Object.keys(stored).forEach(key => configs[key] = stored[key]);
 
-            input = document.getElementById(key.toString());
-
-            /// Set event listener
-            input.addEventListener("input", function (e) {
-                var id = input.getAttribute('id');
-                let inputValue = input.value;
-                configs[id] = inputValue;
-
-                browser.storage.local.set(configs);
-                browser.runtime.sendMessage({
-                    updateFadedTabsConfigs: configs
-                });
-            });
-        }
-    });
+    for (const key of Object.keys(configs)) {
+        const input = document.getElementById(key);
+        if (!input) continue;
+        input.value = configs[key];
+        const event = input.tagName === 'SELECT' ? 'change' : 'input';
+        input.addEventListener(event, () => {
+            configs[key] = input.value;
+            showModeOptions();
+            save();
+        });
+    }
+    showModeOptions();
 });

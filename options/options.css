@@ -16,6 +16,12 @@ label {
   cursor: pointer;
 }
 
+/* Show only the settings for the chosen fade mode. */
+body[data-mode="time"] .mode-count,
+body:not([data-mode="time"]) .mode-time {
+  display: none;
+}
+
 hr{
   width: 100%;
   color: lightgray;
