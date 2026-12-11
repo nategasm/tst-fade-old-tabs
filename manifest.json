@@ -2,13 +2,13 @@
     "manifest_version": 2,
     "default_locale": "en",
     "name": "TST Fade Old Tabs",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "__MSG_extensionDescription__",
     "author": "emvaized",
     "browser_specific_settings": {
         "gecko": {
             "id": "tst_fade_old_tabs@nategasm",
-			"update_url": "https://raw.githubusercontent.com/nategasm/tst-fade-old-tabs/main/updates.json",
+			"update_url": "https://raw.githubusercontent.com/nategasm/tst-fade-old-tabs/master/updates.json",
 			"data_collection_permissions": {
 				"required": ["none"]
 			}
